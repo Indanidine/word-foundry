@@ -231,7 +231,9 @@ function forgeValid(game, word, picks) {
   if (!game.bestWord || points > game.bestWord.points) {
     game.bestWord = { word, points };
   }
-  const emberNote = scored.some((tile) => tile.value >= 8) ? ' Ember bonus!' : '';
+  const emberUsed = tiles.some((tile) => tile.ember);
+  const hotUsed = scored.some((tile) => tile.value >= 4);
+  const emberNote = emberUsed ? ' Ember bonus!' : hotUsed ? ' Hot letter +5!' : '';
   const streakNote = game.streak >= 2 ? ` Streak x${game.streak}!` : '';
   game.message = `FORGED ${word} +${points}!${emberNote}${streakNote}`;
   game.messageTone = 'good';
