@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Foundry — forge words from molten letters</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-block">
+      <div class="hud-label">SCORE</div>
+      <div class="hud-big" id="score">0</div>
+    </div>
+    <div class="hud-block">
+      <div class="hud-label">QUOTA — forge 10 words</div>
+      <div class="hud-big" id="quota">0 / 10</div>
+    </div>
+    <div class="hud-block">
+      <div class="hud-label">TIME</div>
+      <div class="hud-big" id="timer">2:30</div>
+    </div>
+    <div class="hud-block">
+      <div class="hud-label">STRIKES</div>
+      <div class="hud-big" id="strikes">♥♥♥</div>
+    </div>
+    <div class="hud-block">
+      <div class="hud-label">STREAK</div>
+      <div class="hud-big" id="streak">—</div>
+    </div>
+  </header>
+
+  <main id="board">
+    <section id="play-area">
+      <div id="message" class="info">Forge your first word — type or tap the tiles.</div>
+      <div id="current" aria-label="word being forged"></div>
+      <div id="rack" aria-label="letter rack"></div>
+      <div id="actions">
+        <button id="btn-forge" class="primary">FORGE (Enter)</button>
+        <button id="btn-melt">MELT 3 → ★ (M)</button>
+        <button id="btn-hint">HINT −5 (H)</button>
+        <button id="btn-clear">CLEAR (Esc)</button>
+      </div>
+      <div id="tip">Longer words pay more. Rare letters pay more. A glowing ember letter pays double.</div>
+    </section>
+    <aside id="side">
+      <h2>FORGED WORDS</h2>
+      <ol id="forged"></ol>
+      <div id="best">BEST WORD — none yet</div>
+    </aside>
+  </main>
+
+  <div id="title-screen" class="overlay">
+    <div class="panel">
+      <div class="kicker">A WORD GAME WITH A CRUCIBLE</div>
+      <h1>WORD<br>FOUNDRY</h1>
+      <p class="tagline">Molten letters. Ten words. One hot streak.</p>
+      <div class="howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><b>Forge words</b> from your 7 letter tiles — type on the keyboard or tap the tiles, then <b>Enter</b> to forge. Words must be 3+ letters from the foundry book.</li>
+          <li><b>Longer pays more:</b> 3 letters ×1, 4 ×1.5, 5 ×2, 6 ×2.5, 7 ×3. Rare letters score more; a glowing <span class="ember-word">ember</span> letter pays double; hot letters add +5.</li>
+          <li><b>Forge 10 words</b> before the 2:30 clock runs out. Three bad forges (too short, not on the rack, not a word) strike out the foundry.</li>
+          <li><b>The twist — MELT:</b> melt your 3 cheapest tiles into a ★ wildcard that stands for any letter. Twice a game. Stuck? <b>HINT</b> reveals a hidden word for −5 points.</li>
+        </ol>
+        <p class="controls">CONTROLS — keyboard A–Z to spell · Enter forge · Backspace undo · M melt · H hint · Esc clear · mouse: click tiles and buttons</p>
+      </div>
+      <button id="btn-start" class="primary big">START FORGING</button>
+      <p class="foot">No account. No network. Just you and the letters.</p>
+    </div>
+  </div>
+
+  <div id="over-screen" class="overlay hidden">
+    <div class="panel">
+      <div class="kicker" id="over-kicker">THE FOUNDRY COOLS</div>
+      <h1 id="over-title">GAME OVER</h1>
+      <p class="tagline" id="over-reason">Three strikes — the foundry cools.</p>
+      <div class="final-score"><span class="final-label">FINAL SCORE</span><span id="final-score">0</span></div>
+      <div class="stats">
+        <div class="stat"><span class="stat-num" id="stat-words">0</span><span class="stat-label">WORDS FORGED</span></div>
+        <div class="stat"><span class="stat-num" id="stat-best">—</span><span class="stat-label">BEST WORD</span></div>
+        <div class="stat"><span class="stat-num" id="stat-acc">100%</span><span class="stat-label">ACCURACY</span></div>
+        <div class="stat"><span class="stat-num" id="stat-streak">0</span><span class="stat-label">BEST STREAK</span></div>
+      </div>
+      <button id="btn-again" class="primary big">PLAY AGAIN</button>
+      <p class="foot">Forge 10 words to complete the foundry.</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
